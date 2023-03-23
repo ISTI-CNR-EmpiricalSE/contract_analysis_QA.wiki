@@ -15,6 +15,44 @@ Ogni architettura di Transformers è definita in un modulo Python indipendente c
 
 Modelli pre-trained: l’utilizzo di modelli pre-trained può ridurre i costi computazionali, l’impatto ambientale, e far risparmiare il tempo che sarebbe stato impiegato per allenare un modello da zero. 
 
+Funzione -> pipeline("task-NLP", model="nome modello"):
+
+API più ad alto livello della Transformers library. 
+Raggruppa i seguenti steps:
+- Pre - Processing -> dal momento che il modello non si aspetta testi ma numeri
+- Model -> core della pipeline
+- Post - Processing -> per rendere l'output leggibile dagli umani.
+
+Si parte dal testo grezzo fino ad arrivare a predizioni utili.
+
+La funzione pipeline ritorna un oggetto end-to-end che esegue un'attività NLP su uno o diversi testi.
+
+Il modello per l'API della pipeline, se non definito,  è quello di default associato al dato task, ma è possibile impiegare qualunque modello che si a stato pre-allenato o ottimizzato (fase di fine-tuning) sul task.
+Andando sul Model Hub (huggingface.co/models) è possibile filtrare i modelli disponibili per il task.
+Quando si applica la pipeline a un prompt dato, è possibile specificare vari argomenti, a seconda del task di NLP.
+Se non è possibile trovare un modello per il caso d’uso, necessario fare fine-tuning di un modello pre-allenato sui dati.
+
+Under the hood -> le classi AutoModelForSequenceClassification e AutoTokenizer lavorano insieme per alimentare la pipeline()
+
+AutoClass: scorciatoia che recupera automaticamente l'architettura di un modello pretrained dal suo nome o percorso. Necessario solo selezionare l'AutoClass appropriata per il task e la classe di pre-elaborazione associata.
+
+AutoTokenizer: un tokenizer è responsabile della pre-elaborazione del testo in una matrice di numeri come input per un modello. Ci sono più regole che regolano il processo di tokenizzazione, tra cui come dividere una parola e a quale livello le parole dovrebbero essere divise.
+
+La cosa più importante da ricordare è che è necessario istanziare un tokenizer con lo stesso nome del modello per garantire che si sta utilizzando le stesse regole di tokenizzazione con cui il modello è stato pre-allenato.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 Riferimenti:
 - https://huggingface.co/docs/transformers/v4.27.2/it/index
 
