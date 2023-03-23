@@ -11,3 +11,14 @@ Transformer è una architettura deep learning per l’elaborazione del linguaggi
 L'architettura del Transformer utilizza meccanismi di self-attention, che consentono al modello di pesare l'importanza di diverse parti della sequenza di ingresso durante la generazione della sequenza di uscita. Ciò consente al modello di acquisire dipendenze a lungo raggio tra diverse parti della sequenza di input, il che è particolarmente utile per attività come la traduzione automatica e il language modeling.
 La libreria Transformers di Hugging Face fornisce una serie di modelli pre-trained basati sull'architettura Transformer, inclusi modelli come BERT, GPT-2 e Roberta. Questi modelli pre-trained possono essere perfezionati per specifici compiti NLP, come sentiment analysis, Question Answering e Named Entity Recognition. Questi modelli sono stati pre-trained su grandi quantità di dati di testo e possono essere ottimizzati per specifiche attività di NLP utilizzando tecniche di apprendimento supervisionate.
 
+Ogni architettura di Transformers è definita in un modulo Python indipendente così da poter essere personalizzata in modo semplice per la ricerca e gli esperimenti.
+
+Modelli pre-trained: l’utilizzo di modelli pre-trained può ridurre i costi computazionali, l’impatto ambientale, e far risparmiare il tempo che sarebbe stato impiegato per allenare un modello da zero. 
+
+Riferimenti:
+- https://huggingface.co/docs/transformers/v4.27.2/it/index
+
+
+
+
+
