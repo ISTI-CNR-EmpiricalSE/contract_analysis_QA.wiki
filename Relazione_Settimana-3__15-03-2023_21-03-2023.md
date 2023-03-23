@@ -72,7 +72,8 @@ funzionalità richieste dalla WebApp.
 
 _Definizione dei metodi per gestire le richieste/risposte HTTP:
 
-    1) uploadFile: per caricare il documento. Si invia tramite axios una richiesta
+1) uploadFile: 
+per caricare il documento. Si invia tramite axios una richiesta
 HTTP.post all’API secondo un URL diversa a seconda del tipo di file che si intende
 caricare (lo schema delle URLS viene definito all’interno della cartella del progetto
 Django).
@@ -80,7 +81,8 @@ La risposta alla richiesta consiste in un oggetto JSON che verrà analizzato e g
 conseguenza. Se la richiesta va a buon fine allora la risposta conterrà il file .txt
 risultante dall’elaborazione e il testo estratto e tradotto che verrà quindi visualizzato nell’area di testo definita nel template.
 
-    2) updateFile: per inviare la richiesta di modifica del testo all’API. Sempre tramite axios si invia una richiesta HTTP.post alla relativa URL (definita nello schema delle URLS nel file urls.py all’interno della cartella del progetto Django).
+2) updateFile: 
+per inviare la richiesta di modifica del testo all’API. Sempre tramite axios si invia una richiesta HTTP.post alla relativa URL (definita nello schema delle URLS nel file urls.py all’interno della cartella del progetto Django).
 La richiesta consiste nell’invio del testo da editare, il file .txt contenente il testo e un flag booleano per determinare se è la prima modifica o no.
 Se la richiesta va a buon fine allora nell’area di testo verrà visualizzato il testo
 modificato e nuovamente il bottone ‘edit’ per modificare nuovamente quest’ultimo.
