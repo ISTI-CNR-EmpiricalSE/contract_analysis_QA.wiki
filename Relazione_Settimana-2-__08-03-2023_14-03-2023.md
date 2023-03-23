@@ -26,3 +26,10 @@ purtroppo non è stata trovata una libreria in Python che permetta la traduzione
 offline. Tutte le librerie per la traduzione di testi attualmente disponibili si appoggiano
 ad API esterne per fornire la traduzione.
 
+Riferimenti
+Documentazioni:
+_ https://pypdf2.readthedocs.io/en/3.0.0/
+_ https://github.com/ankushshah89/python-docx2txt
+_ https://openpyxl.readthedocs.io/en/stable/
+_ https://deep-translator.readthedocs.io/en/latest/
+
