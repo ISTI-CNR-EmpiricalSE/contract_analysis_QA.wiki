@@ -27,35 +27,59 @@ Si parte dal testo grezzo fino ad arrivare a predizioni utili.
 
 La funzione pipeline ritorna un oggetto end-to-end che esegue un'attività NLP su uno o diversi testi.
 
-Il modello per l'API della pipeline, se non definito,  è quello di default associato al dato task, ma è possibile impiegare qualunque modello che si a stato pre-allenato o ottimizzato (fase di fine-tuning) sul task.
+Il modello per l'API della pipeline, se non definito,  è quello di default associato al dato task, ma è possibile impiegare qualunque modello che sia stato pre-allenato o ottimizzato (fase di fine-tuning) sul task.
 Andando sul Model Hub (huggingface.co/models) è possibile filtrare i modelli disponibili per il task.
 Quando si applica la pipeline a un prompt dato, è possibile specificare vari argomenti, a seconda del task di NLP.
-Se non è possibile trovare un modello per il caso d’uso, necessario fare fine-tuning di un modello pre-allenato sui dati.
 
-Under the hood -> le classi AutoModelForSequenceClassification e AutoTokenizer lavorano insieme per alimentare la pipeline()
+Under the hood -> le classi AutoModel e AutoTokenizer lavorano insieme per alimentare la pipeline().
 
-AutoClass: scorciatoia che recupera automaticamente l'architettura di un modello pretrained dal suo nome o percorso. Necessario solo selezionare l'AutoClass appropriata per il task e la classe di pre-elaborazione associata.
+Esempio su task di Sentiment Analysis:
 
-AutoTokenizer: un tokenizer è responsabile della pre-elaborazione del testo in una matrice di numeri come input per un modello. Ci sono più regole che regolano il processo di tokenizzazione, tra cui come dividere una parola e a quale livello le parole dovrebbero essere divise.
+- istanziare pipeline() e specificare il task per cui si desidera utilizzarla:
 
-La cosa più importante da ricordare è che è necessario istanziare un tokenizer con lo stesso nome del modello per garantire che si sta utilizzando le stesse regole di tokenizzazione con cui il modello è stato pre-allenato.
+from transformers import pipeline
+
+classifier = pipeline("sentiment-analysis")
+
+- La pipeline() scarica e memorizza nella cache un modello pre-allenato predefinito e un tokenizer per la Sentiment - Analysis. Ora è possibile utilizzare il classificatore sul testo di destinazione.
+
+classifier("We are very happy to show you the Transformers library.")
+
+- Se si dispone di più input, passare i propri input come elenco alla pipeline() per restituire un elenco di dizionari:
+
+results = classifier(["We are very happy to show you the Transformers library.", "We hope you don't hate it."])
+for result in results:
+    print(f"label: {result['label']}, with score: {round(result['score'], 4)}")
+
+
+Fine esempio.
+
+Per utilizzare altri modelli e/o tokenizers nella pipeline:
+
+- Dal Model Hub filtrare il modello desisderato, ad esempio:
+
+model_name = "nlptown/bert-base-multilingual-uncased-sentiment"
+
+- con il supporto di PyTorch quindi Utilizzare AutoModelForSequenceClassification e AutoTokenizer per caricare il modello pretrained ed il tokenizer associato:
+
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+
+model = AutoModelForSequenceClassification.from_pretrained(model_name)
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+
+- Specificare il modello e tokenizer nella pipeline(), adesso è possibile applicare il task:
+
+classifier = pipeline("sentiment-analysis", model=model, tokenizer=tokenizer)
+classifier("Nous sommes très heureux de vous présenter la bibliothèque Transformers.")
+
+
+n.b Se non è possibile trovare un modello per il caso d’uso, necessario fare fine-tuning di un modello pre-allenato sui dati.
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-Riferimenti:
+Riferimenti-> esempi
 - https://huggingface.co/docs/transformers/v4.27.2/it/index
-
+- https://huggingface.co/docs/transformers/quicktour
 
 
 
