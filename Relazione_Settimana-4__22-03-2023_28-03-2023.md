@@ -43,8 +43,6 @@ Tuttavia, se si conosce il tipo di modello che si vuole utilizzare, si può usar
 3) Post-processing: l'output del modello viene post-elaborato utilizzando una funzione di post-elaborazione specifica per l'attività. Ciò può includere attività come filtrare e classificare i risultati, generare una risposta finale o decodificare il testo generato in un linguaggio leggibile dall'uomo.
 
 
-
-
 Se non è stato possibile trovare un modello o un tokenizzatore pre-allenato adatto nella libreria Transformer, potrebbe essere necessario considerare il fine - tuning di un modello pre-addestrato, l'allenamento personalizzato di un modello, la creazione di un tokenizzatore personalizzato o l'esplorazione di altre librerie NLP (e.g. SpaCy, NLTK).
 
 Fine - Tuning:
@@ -62,6 +60,39 @@ Per la stessa ragione, occorrono molto meno tempo e risorse per ottenere buoni r
 Il fine-tuning di un modello ha quindi costi ridotti in termini di dati, finanze e impatto ambientale. Iterare su diversi schemi di fine-tuning è anche più rapido e semplice, in quanto l’addestramento è meno restrittivo di un pre-addestramento completo.
 
 Questo processo permette anche di ottenere risultati migliori di un addestramento da zero (a meno di non essere in possesso di moltissimi dati), motivo per cui bisognerebbe sempre partire da un modello pre-addestrato (quanto possibile compatibile con il compito da eseguire) e affinarlo.
+
+Questo è possibile grazie alla classe 'Trainer', interfaccia ad alto livello, messa a disposizione della libreria Transformer -> struttura:
+
+- Inizializzazione:
+Quando si crea un oggetto Trainer, in genere vengono forniti i seguenti argomenti:
+
+modello: Il modello pre-addestrato che si desidera perfezionare.
+args: un oggetto TrainingArguments che specifica gli iperparametri per il fine-tuning.
+train_dataset: un oggetto Dataset che contiene i dati di allenamento.
+data_collator: un oggetto DataCollator che raggruppa insieme i tensori di input e le etichette.
+tokenizer: un oggetto Tokenizer che converte il testo in input tensor.
+
+- Training:
+Una volta inizializzato l'oggetto Trainer, chiamare il metodo train() per iniziare il processo di fine - tuning. Questo metodo si occupa dei seguenti passaggi:
+
+a) Caricamento dei dati di allenamento e dosaggio con il data_collator.
+b) Calcolo del passaggio in avanti del modello sui tensori di ingresso.
+c) Calcolo della perdita tra le etichette previste e vere.
+d) Calcolo dei gradienti della perdita rispetto ai parametri del modello.
+e) Aggiornamento dei parametri del modello utilizzando l'ottimizzatore.
+f) Salvataggio dei migliori checkpoint del modello in base alle metriche di valutazione.
+
+Il metodo train() ripeterà questo processo per il numero specificato di epoche, e valuterà anche il modello a intervalli regolari usando il metodo evaluate().
+
+- Valutazione:
+Il metodo evaluate() calcola le prestazioni del modello su un validation set utilizzando i seguenti passaggi:
+ 
+a) Caricamento dei dati di validazione e batching utilizzando il data_collator.
+b) Calcolo del forward pass del modello sui tensori di ingresso.
+c) Calcolo delle etichette predette mediante la funzione post-elaborazione.
+d) Calcolo delle metriche di valutazione basate sulle etichette previste e vere.
+
+Il metodo evaluate() restituisce un dizionario che contiene le metriche di valutazione, come l'accuratezza e il F1-score.
 
 
 Riferimenti-> esempi pratici
