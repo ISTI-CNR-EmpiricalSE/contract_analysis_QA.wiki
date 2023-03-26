@@ -26,8 +26,11 @@ La funzione raggruppa i seguenti steps:
 Siccome i modelli Transformer non possono elaborare direttamente il testo, la prima fase della nostra pipeline consiste nel convertire gli input testuali in numeri che il modello possa interpretare. Per fare ciò, utilizziamo un tokenizer, che sarà responsabile di:
 
 a) Suddivisione dell’input in parole, sotto-parole o simboli (come la punteggiatura) che vengono chiamati token.
-b) Mappare ogni token in un numero intero
-c)Aggiunta di ulteriori input che possono essere utili per il modello
+
+b) Mappare ogni token in un numero intero.
+
+c)Aggiunta di ulteriori input che possono essere utili per il modello.
+
 
 Tutta questa preelaborazione deve essere fatta esattamente nello stesso modo in cui è stato pre-addestrato il modello, quindi dobbiamo prima scaricare queste informazioni dal [Model Hub](https://huggingface.co/models). 
 Per farlo, si usa la classe AutoTokenizer e il suo metodo from_pretrained(). Utilizzando il nome del checkpoint del nostro modello, recupererà automaticamente i dati associati al tokenizer del modello e li metterà in cache (in modo che vengano scaricati solo la prima volta che si esegue il codice sottostante).
@@ -67,19 +70,29 @@ Questo è possibile grazie alla classe 'Trainer', interfaccia ad alto livello, m
 Quando si crea un oggetto Trainer, in genere vengono forniti i seguenti argomenti:
 
 modello: Il modello pre-addestrato che si desidera perfezionare.
+
 args: un oggetto TrainingArguments che specifica gli iperparametri per il fine-tuning.
+
 train_dataset: un oggetto Dataset che contiene i dati di allenamento.
+
 data_collator: un oggetto DataCollator che raggruppa insieme i tensori di input e le etichette.
+
 tokenizer: un oggetto Tokenizer che converte il testo in input tensor.
+
 
 - Training:
 Una volta inizializzato l'oggetto Trainer, chiamare il metodo train() per iniziare il processo di fine - tuning. Questo metodo si occupa dei seguenti passaggi:
 
 a) Caricamento dei dati di allenamento e dosaggio con il data_collator.
-b) Calcolo del passaggio in avanti del modello sui tensori di ingresso.
+
+b) Calcolo del forward pass del modello sui tensori di ingresso.
+
 c) Calcolo della perdita tra le etichette previste e vere.
+
 d) Calcolo dei gradienti della perdita rispetto ai parametri del modello.
+
 e) Aggiornamento dei parametri del modello utilizzando l'ottimizzatore.
+
 f) Salvataggio dei migliori checkpoint del modello in base alle metriche di valutazione.
 
 Il metodo train() ripeterà questo processo per il numero specificato di epoche, e valuterà anche il modello a intervalli regolari usando il metodo evaluate().
@@ -88,17 +101,83 @@ Il metodo train() ripeterà questo processo per il numero specificato di epoche,
 Il metodo evaluate() calcola le prestazioni del modello su un validation set utilizzando i seguenti passaggi:
  
 a) Caricamento dei dati di validazione e batching utilizzando il data_collator.
+
 b) Calcolo del forward pass del modello sui tensori di ingresso.
+
 c) Calcolo delle etichette predette mediante la funzione post-elaborazione.
+
 d) Calcolo delle metriche di valutazione basate sulle etichette previste e vere.
+
 
 Il metodo evaluate() restituisce un dizionario che contiene le metriche di valutazione, come l'accuratezza e il F1-score.
 
 
-Riferimenti-> esempi pratici
+Modelli pre-trained per Question Answering task:
 
+- BERT (Bidirectional Encoder Representations from Transformers): BERT è un modello linguistico pre-allenato basato su Transformers che è stato fine-tuned su varie attività di elaborazione del linguaggio naturale, tra cui il Question Answering. È noto per la sua elevata precisione ed è stato utilizzato per ottenere risultati all'avanguardia su diversi set di dati di riferimento.
+
+https://huggingface.co/bert-large-uncased-whole-word-masking-finetuned-squad
+
+- RoBERTa (A Robustly Optimized BERT Pretraining Approach): Roberta è un'estensione del BERT che utilizza un tempo di allenamento più lungo e più dati di allenamento per migliorare le sue prestazioni. È stato dimostrato che supera BERT in diversi compiti, tra cui il Question Answering.
+
+https://huggingface.co/deepset/roberta-base-squad2
+
+- ALBERT (A Lite BERT): ALBERT è una versione più piccola ed efficiente del BERT che utilizza la condivisione di parametri per ridurre l'ingombro di memoria. Nonostante le sue dimensioni ridotte, è stato dimostrato che BERT ha ottenuto risultati comparabili a diversi compiti, tra cui il Question Answering
+
+https://huggingface.co/squirro/albert-base-v2-squad_v2
+
+- DistilBERT (Distilled BERT): DistilBERT è una versione più piccola e veloce del BERT che utilizza un processo di distillazione per trasferire le conoscenze dal modello BERT più grande. È stato dimostrato che è in grado di ottenere prestazioni comparabili al BERT in diversi compiti, tra cui il Question Answering, pur essendo molto più veloce e più efficiente in termini di memoria.
+
+https://huggingface.co/distilbert-base-cased-distilled-squad
+
+La scelta del miglior modello per il Question Answering dipende da diversi fattori, tra cui la dimensione del set di dati, la complessità delle domande e le risorse computazionali disponibili. 
+
+1) Dimensioni dataset: Se si dispone di un piccolo dataset, può essere meglio utilizzare un modello più piccolo come DistilBERT o ALBERT, in quanto sono più efficienti in memoria e richiedono meno risorse computazionali per allenarsi. Se si dispone di un set di dati più grande, si può essere in grado di utilizzare un modello più grande come BERT o Roberta, che hanno dimostrato ottenere una maggiore precisione su set di dati più grandi.
+
+2) Se le tue domande sono relativamente semplici e dirette, un modello più piccolo come DistilBERT o ALBERT può essere sufficiente. Se le domande sono più complesse e richiedono più ragionamento e comprensione, potrebbe essere necessario un modello più ampio come BERT o Roberta.
+
+3) Risorse computazionali: modelli più grandi come BERT e Roberta richiedono più risorse computazionali per allenarsi ed essere eseguiti rispetto a modelli più piccoli come DistilBERT e ALBERT. Se si hanno risorse computazionali limitate, potrebbe essere meglio usare un modello più piccolo.
+
+Modelli Specifici per legal text:
+- Legal-RoBERTa è considerato il modello linguistico più avanzato e accurato. È stato formato su un corpus legale ampio e diversificato e ha mostrato prestazioni impressionanti in vari compiti legali della NLP, tra cui il Question Answering.
+
+https://huggingface.co/saibo/legal-roberta-base
+
+Tuttavia, Legal-Roberta è un modello di grandi dimensioni che richiede una significativa potenza di calcolo per funzionare, e potrebbe non essere l'opzione migliore se si hanno risorse computazionali limitate.
+
+- Legal-BERT è un modello più piccolo di Legal-Roberta, ma svolge ancora bene su vari compiti legali NLP, tra cui il Question Answering. Potrebbe essere un'opzione migliore se si hanno risorse limitate ma si desiderano comunque buone prestazioni.
+
+https://huggingface.co/nlpaueb/legal-bert-base-uncased
+
+- Legal-DistilBERT è una versione altamente compressa di Legal-BERT ed è noto per la sua velocità di inferenza veloce e bassi requisiti di memoria. Potrebbe essere l'opzione migliore se hai risorse computazionali limitate e hai bisogno di un modello veloce.
+
+https://huggingface.co/SpectaclesLLC/distilbert-legal-chunk
+
+Si noti che questo modello è addestrato per identificare concetti e idee legali piuttosto che risposte specifiche alle domande. Pertanto, l'output può non essere sempre una risposta diretta alla domanda, ma piuttosto un segmento rilevante di testo giuridico che contiene informazioni relative alla domanda.
+
+In sintesi, Legal-Roberta è il modello più avanzato e accurato, ma richiede una notevole potenza di calcolo, Legal-BERT è una buona opzione se hai risorse limitate e Legal-DistilBERT è l'opzione migliore se hai bisogno di un modello veloce.
+
+Modelli per legal text in italiano:
+- https://huggingface.co/dlicari/Italian-Legal-BERT
+
+
+Riferimenti ed esempi pratici:
+
+- https://huggingface.co/docs/transformers/philosophy
 - https://huggingface.co/docs/transformers/quicktour
-
+- https://huggingface.co/docs/transformers/pipeline_tutorial
+- https://huggingface.co/docs/transformers/autoclass_tutorial
+- https://huggingface.co/docs/transformers/preprocessing
+- https://huggingface.co/docs/transformers/training
+- https://huggingface.co/course/chapter3/1?fw=pt
+- https://huggingface.co/docs/transformers/fast_tokenizers
+- https://huggingface.co/docs/transformers/tasks_explained
+- https://huggingface.co/docs/transformers/tasks/question_answering
+- https://huggingface.co/course/chapter7/7?fw=pt
+- https://huggingface.co/docs/transformers/main_classes/model
+- https://huggingface.co/docs/transformers/main_classes/pipelines
+- https://huggingface.co/docs/transformers/main_classes/tokenizer
+- https://huggingface.co/docs/transformers/main_classes/trainer
 
 
 
