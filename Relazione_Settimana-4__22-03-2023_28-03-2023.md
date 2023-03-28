@@ -187,9 +187,14 @@ Modelli per legal text in italiano:
 
 spacy + transformer -> 
 
+Enormi modelli di Transformers come BERT, GPT-2 e XLNet hanno stabilito un nuovo standard per la precisione su quasi tutte le classifiche NLP. È ora possibile utilizzare questi modelli in SpaCy, tramite una nuova libreria di interfaccia (spacy-transformers) che collega SpaCy alle implementazioni di Hugging Face.
 
+È dotato di interfacce coerenti e facili da usare per diversi modelli, che possono estrarre funzionalità per alimentare le pipeline NLP. Viene fornito il supporto per lil fine - tuning dei modelli di Transformer tramite l'API di addestramento standard "nlp.update" di SpaCy. La libreria calcola anche un allineamento alla tokenizzazione linguistica di SpaCy, in modo da poter mettere in relazione le caratteristiche del transformer con le parole reali, invece che con wordpieces.
 
+https://explosion.ai/blog/spacy-transformers
+https://github.com/explosion/spacy-transformers
 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 Riferimenti ed esempi pratici:
 
 - https://huggingface.co/docs/transformers/philosophy
