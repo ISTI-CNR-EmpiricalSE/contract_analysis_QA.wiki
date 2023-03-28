@@ -12,6 +12,7 @@ Questi modelli pre-allenati, inclusi modelli come BERT, GPT-2 e Roberta, possono
 Infatti, tutti i modelli Transformer (GPT, BERT, BART, T5, ecc.) sono stati addestrati come modelli linguistici (language models). Ciò significa che sono stati addestrati su grandi quantità di testo grezzo in stile auto-supervisionato (self-supervising). L’apprendimento auto-supervisionato è un tipo di apprendimento il cui target viene computato direttamente dagli input del modello. Ciò significa che non è richiesto alcun intervento umano per etichettare i dati.
 
 Un modello di questo tipo sviluppa una comprensione statistica della lingua alla quale è stato addestrato, ma non è molto utile in compiti pratici e precisi. Per questa ragione, il modello pre-addestrato generale viene in seguito sottoposto a un processo detto transfer learning. Durante questo processo, il modello viene affinato per un determinato compito in maniera supervisionata (ossia utilizzando etichette generate da umani).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Funzione pipeline ():
 
@@ -47,6 +48,8 @@ Tuttavia, se si conosce il tipo di modello che si vuole utilizzare, si può usar
 
 
 Se non è stato possibile trovare un modello o un tokenizzatore pre-allenato adatto nella libreria Transformer, potrebbe essere necessario considerare il fine - tuning di un modello pre-addestrato, l'allenamento personalizzato di un modello, la creazione di un tokenizzatore personalizzato o l'esplorazione di altre librerie NLP (e.g. SpaCy, NLTK).
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Fine - Tuning:
 L’affinamento (fine-tuning), è un addestramento che ha luogo dopo che il modello è stato pre-addestrato. Per poter effettuare un fine-tuning, è necessario acquisire un modello linguistico pre-addestrato e addestrarlo ulteriormente con una base dati adatta al compito in questione.
@@ -111,6 +114,7 @@ d) Calcolo delle metriche di valutazione basate sulle etichette previste e vere.
 
 Il metodo evaluate() restituisce un dizionario che contiene le metriche di valutazione, come l'accuratezza e il F1-score.
 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Modelli pre-trained per Question Answering task:
 
