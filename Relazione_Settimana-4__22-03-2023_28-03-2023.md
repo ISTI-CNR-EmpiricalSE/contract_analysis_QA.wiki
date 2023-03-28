@@ -118,303 +118,46 @@ Modelli pre-trained per Question Answering task:
 
 https://huggingface.co/bert-large-uncased-whole-word-masking-finetuned-squad
 
+https://huggingface.co/deepset/bert-large-uncased-whole-word-masking-squad2
+
 - RoBERTa (A Robustly Optimized BERT Pretraining Approach): Roberta è un'estensione del BERT che utilizza un tempo di allenamento più lungo e più dati di allenamento per migliorare le sue prestazioni. È stato dimostrato che supera BERT in diversi compiti, tra cui il Question Answering.
 
 https://huggingface.co/deepset/roberta-base-squad2
+
+https://huggingface.co/Rakib/roberta-base-on-cuad !!!!!!!!
 
 - ALBERT (A Lite BERT): ALBERT è una versione più piccola ed efficiente del BERT che utilizza la condivisione di parametri per ridurre l'ingombro di memoria. Nonostante le sue dimensioni ridotte, è stato dimostrato che BERT ha ottenuto risultati comparabili a diversi compiti, tra cui il Question Answering
 
 https://huggingface.co/squirro/albert-base-v2-squad_v2
 
+https://huggingface.co/ahotrod/albert_xxlargev1_squad2_512
+
 - DistilBERT (Distilled BERT): DistilBERT è una versione più piccola e veloce del BERT che utilizza un processo di distillazione per trasferire le conoscenze dal modello BERT più grande. È stato dimostrato che è in grado di ottenere prestazioni comparabili al BERT in diversi compiti, tra cui il Question Answering, pur essendo molto più veloce e più efficiente in termini di memoria.
 
 https://huggingface.co/distilbert-base-cased-distilled-squad
 
+- ELECTRA: è un modello di linguaggio pre-formato basato sull'architettura del trasformatore, simile ai modelli GPT di OpenAI. Tuttavia, Electra si distingue da altri modelli linguistici in quanto è stato addestrato utilizzando un nuovo metodo di pre-allenamento chiamato "Discriminative Masking".
+
+La tecnica di mascheramento discriminatorio allena una rete di generatori per generare versioni corrotte del testo di input sostituendo alcune delle parole con parole simili. Poi, una rete discriminatoria viene addestrata a distinguere tra il testo danneggiato e quello originale. Il generatore di rete è addestrato per ingannare la rete discriminatoria generando testo che è simile al testo originale, ma con alcune parole mascherate. Questo processo aiuta il modello ad apprendere il contesto e le relazioni tra le parole in modo più efficace, portando a migliori prestazioni nelle attività di NLP.
+
+ https://huggingface.co/ahotrod/electra_large_discriminator_squad2_512 
+
+ https://huggingface.co/deepset/electra-base-squad2
+
+
+Altri modelli:
+
+- https://huggingface.co/deepset/minilm-uncased-squad2
+
 La scelta del miglior modello per il Question Answering dipende da diversi fattori, tra cui la dimensione del set di dati, la complessità delle domande e le risorse computazionali disponibili. 
 
-1) Dimensioni dataset: Se si dispone di un piccolo dataset, può essere meglio utilizzare un modello più piccolo come DistilBERT o ALBERT, in quanto sono più efficienti in memoria e richiedono meno risorse computazionali per allenarsi. Se si dispone di un set di dati più grande, si può essere in grado di utilizzare un modello più grande come BERT o Roberta, che hanno dimostrato ottenere una maggiore precisione su set di dati più grandi.
 
-2) Se le tue domande sono relativamente semplici e dirette, un modello più piccolo come DistilBERT o ALBERT può essere sufficiente. Se le domande sono più complesse e richiedono più ragionamento e comprensione, potrebbe essere necessario un modello più ampio come BERT o Roberta.
 
-3) Risorse computazionali: modelli più grandi come BERT e Roberta richiedono più risorse computazionali per allenarsi ed essere eseguiti rispetto a modelli più piccoli come DistilBERT e ALBERT. Se si hanno risorse computazionali limitate, potrebbe essere meglio usare un modello più piccolo.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Alcune prove con i documenti a disposizione:
 
-Domande -> Risposta + punteggio
+Modelli Specifici per legal text -> NECESSARIO FINE-TUNING PER QUESTION ANSWERING TASK
 
-file caricato: ./settimana3/samples/ATLANTE_NICOLA_58188.pdf
-
-1 - what kind of contract is this?
-
-BERT: "a sale of a building or portion of a building" 0.114
-
-RoBERTa: "Limited liability" 0.173
-
-ALBERT: "lease agreement" 0.294
-
-DistilBERT: "lease" 0.002
-
-
-2 - who are the subjects of the contract?
-
-BERT: "CORRIERE DELLO SPORT" 0.452
-
-RoBERTa: "cadastral holders" 0.098
-
-ALBERT: "plan and cadastral data" 0.038
-
-DistilBERT:"appearing parties" 0.062
-
-
-3 - which are the obligations of the seller?
-
-BERT: "Updating date of mortgage certificates and dispensation from reading attachments" 0.411
-RoBERTa: "obligation to integrate the invoice with the indication of the aforementioned data" 0.064
-ALBERT: "obligation to integrate the invoice with the indication of the aforementioned data." 0.239
-DistilBERT: "full and exclusive property and availability" 0.439
-
-4 - which are the obligations of the buyer?
-
-BERT: "Updating date of mortgage certificates and dispensation from reading attachments" 0.305
-
-RoBERTa: "obligation to integrate the invoice with the indication of the aforementioned data" 0.098
-
-ALBERT: "The buyer is hereby placed in the legal possession of what was purchased." 0.253
-
-DistilBERT: "full and exclusive property and availability" 0.352
-
-
-5 - at what cost is the property sold?
-
-BERT: "€300,000 00" 0.349
-
-RoBERTa: "euro 8,500,000 00" 0.159
-
-ALBERT: "euro 8,500," 0.645
-
-DistilBERT: "VAT; - that the property sold here has an instrumental use" 0.000
-
-
-6 - where the contract is been written?
-
-BERT: "typewritten by a trusted person and completed in my hand" 0.172
-
-RoBERTa: "Milan 2" 0.008
-
-ALBERT: "in my hand on ten pages" 0.127
-
-DistilBERT: "Notary Erba" 0.952
-
-
-7 - where the mortgage inspection is been written?
-
-BERT: "Provincial Office of MILAN" 0.475
-
-RoBERTa:"Provincial Office of MILAN" 0.005
-
-ALBERT: "real estate registers" 0.009 
-
-DistilBERT: "Milan II" 0.376 
-
-
-8 - who is the notary?
-
-BERT: "dr. Nicholas ATLAS" 0.929
-
-RoBERTa: "dr. Nicholas ATLAS" 0.464
-
-ALBERT: "dr. Nicholas ATLAS" 0.902
-
-DistilBERT: "dr. Nicholas ATLAS" 0.743
-
-
-
-
-file caricato: ./settimana3/samples/BARASSI_LUCA_17475.pdf
-
-1 - what kind of contract is this?
-
-BERT: "deed" 0.138
-
-RoBERTa: "CONSENT AND PROPERTY" 0.089
-
-ALBERT: "CONSENT AND PROPERTY" 0.237
-
-DistilBERT: "IT medium" 0.068
-
-
-2 - who are the subjects of the contract?
-
-BERT: "the undersigned" 0.488
-
-RoBERTa: "CONSENT AND PROPERTY" 0.023
-
-ALBERT: "REAL ESTATE HISTORY" 0.006
-
-DistilBERT: "Dr. LUCA BARASSI notary resident" 0.020
-
-
-3 - which are the obligations of the seller?
-
-BERT: "CONSENT AND PROPERTY" 0.298 
-
-RoBERTa: "pay without interest" 0.059
-
-ALBERT: "CONSENT AND PROPERTY" 0.454
-
-DistilBERT: "subject to registration tax" 0.112
-
-
-4 - which are the obligations of the buyer?
-
-BERT: "CONSENT AND PROPERTY" 0.514
-
-RoBERTa: "pay without interest" 0.083
-
-ALBERT: "CONSENT AND PROPERTY" 0.224
-
-DistilBERT: "subject to registration tax" 0.213
-
-
-5 - at what cost is the property sold?
-
-BERT: "35,000 euros 00" 0.649
-
-RoBERTa: "35,000 euros 00" 0.564
-
-ALBERT: "35,000 euros 00" 0.624
-
-DistilBERT: "35,000 euros 00" 0.374
-
-
-6 - where the contract is been written?
-
-BERT: "."  0.219
-
-RoBERTa: "a sheet written for three pages and for part of the fourth" 0.015 
-
-ALBERT: "cadastral maps 54 and 19 of sheet 104)" 0.000
-
-DistilBERT: "Monza cadastre" 0.052
-
-
-7 - where the mortgage inspection is been written?
-
-BERT: "art. 22 paragraphs 1 and 3" 0.656
-
-RoBERTa:"Provincial Office of MILAN" 0.005
-
-ALBERT: "note no. 128148/81340." 0.016
-
-DistilBERT: "Monza cadastre" 0.109
-
-
-8 - who is the notary?
-
-BERT: "Giuseppe Bellucci" 0.993
-
-RoBERTa: "Lodovico Barassi" 0.857
-
-ALBERT: "Monza Giusepp e Bellucci" 0.957
-
-DistilBERT: "Lodovico Barassi" 0.983 
-
-
-
-file caricato: ./settimana3/samples/ALTIERI_ALESSANDRA_10244.pdf
-
-1 - what kind of contract is this?
-
-BERT: "contract of the work of real estate brokers" 0.164
-
-RoBERTa: "real estate brokers" 0.148
-
-ALBERT: "real estate brokers."" 0.079
-
-DistilBERT: "The deed" 0.008
-
-
-
-2 - who are the subjects of the contract?
-
-BERT: "Mrs. Grazia Mele" 0.090
-
-RoBERTa: "real estate brokers" 0.010
-
-ALBERT: "real estate brokers."" 0.173
-
-DistilBERT: "Real Estate Registrar" 0.663
-
-
-3 - which are the obligations of the seller?
-
-BERT: "all legal obligations" 0.550
-
-RoBERTa: "all legal obligations" 0.456
-
-ALBERT: "all legal" 0.245
-
-DistilBERT: "there have been no changes to the urban planning instruments"  0.090
-
-
-4 - which are the obligations of the buyer?
-
-BERT: "all legal obligations" 0.476
-
-RoBERTa: "Expenses and taxes" 0.384
-
-ALBERT: "all legal obligations to Mrs. Grazia Mele" 0.256
-
-DistilBERT: "their will" 0.034
-
-
-5 - at what cost is the property sold?
-
-BERT: "12,000 euros 00" 0.905
-
-RoBERTa: "12,000 euros 00" 0.525
-
-ALBERT: "12,000 euros 00" 0.715
-
-DistilBERT: "12,000 euros 00" 0.650
-
-
-6 - where the contract is been written?
-
-BERT: "Presentation date 05/31/2017" 0.063
-
-RoBERTa: "two sheets, partly written by me, Notary" 0.000
-
-ALBERT: "at the end and in the margin of the other sheet at 4 pm 20" 0.000
-
-DistilBERT: "in the margin of the other sheet" 0.032
-
-
-7 - where the mortgage inspection is been written?
-
-BERT: "Provincial Directorate of ORISTANO" 0.440
-
-RoBERTa:"Provincial Office - Territory Real Estate Advertising Service" 0.002
-
-ALBERT: "sheet 20 cadastral map number 3856" 0.001
-
-DistilBERT: "in the margin of the other sheet" 0.141
-
-
-8 - who is the notary?
-
-BERT: "Dr. Luigi Ianni" 0.959
-
-RoBERTa: "Alessandra Altieri" 0.254
-
-ALBERT: "Alessandra Altieri" 0.418
-
-DistilBERT: "Dr. Luigi Ianni" 0.817
-
-
----------------------------------------------------------------------------------------------------------------------------------------------------------
-
-Modelli Specifici per legal text:
 - Legal-RoBERTa è considerato il modello linguistico più avanzato e accurato. È stato formato su un corpus legale ampio e diversificato e ha mostrato prestazioni impressionanti in vari compiti legali della NLP, tra cui il Question Answering.
 
 https://huggingface.co/saibo/legal-roberta-base
@@ -435,6 +178,12 @@ In sintesi, Legal-Roberta è il modello più avanzato e accurato, ma richiede un
 
 Modelli per legal text in italiano:
 - https://huggingface.co/dlicari/Italian-Legal-BERT
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+spacy + transformer -> 
+
+
 
 
 Riferimenti ed esempi pratici:
