@@ -129,7 +129,6 @@ https://huggingface.co/deepset/bert-large-uncased-whole-word-masking-squad2
 
 https://huggingface.co/deepset/roberta-base-squad2
 
-https://huggingface.co/Rakib/roberta-base-on-cuad !!!!!!!!
 
 - ALBERT (A Lite BERT): ALBERT è una versione più piccola ed efficiente del BERT che utilizza la condivisione di parametri per ridurre l'ingombro di memoria. Nonostante le sue dimensioni ridotte, è stato dimostrato che BERT ha ottenuto risultati comparabili a diversi compiti, tra cui il Question Answering
 
