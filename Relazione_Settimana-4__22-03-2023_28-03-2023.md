@@ -87,7 +87,7 @@ tokenizer: un oggetto Tokenizer che converte il testo in input tensor.
 - Training:
 Una volta inizializzato l'oggetto Trainer, chiamare il metodo train() per iniziare il processo di fine - tuning. Questo metodo si occupa dei seguenti passaggi:
 
-a) Caricamento dei dati di allenamento e dosaggio con il data_collator.
+a) Caricamento dei dati di allenamento e batching con il data_collator.
 
 b) Calcolo del forward pass del modello sui tensori di ingresso.
 
@@ -152,6 +152,8 @@ La tecnica di mascheramento discriminatorio allena una rete di generatori per ge
 Altri modelli:
 
 - https://huggingface.co/deepset/minilm-uncased-squad2
+- Modello per Question Answering in ITALIANO -> https://huggingface.co/anakin87/electra-italian-xxl-cased-squad-it
+
 
 La scelta del miglior modello per il Question Answering dipende da diversi fattori, tra cui la dimensione del set di dati, la complessità delle domande e le risorse computazionali disponibili. 
 
@@ -189,10 +191,16 @@ spacy + transformer ->
 
 Enormi modelli di Transformers come BERT, GPT-2 e XLNet hanno stabilito un nuovo standard per la precisione su quasi tutte le classifiche NLP. È ora possibile utilizzare questi modelli in SpaCy, tramite una nuova libreria di interfaccia (spacy-transformers) che collega SpaCy alle implementazioni di Hugging Face.
 
-È dotato di interfacce coerenti e facili da usare per diversi modelli, che possono estrarre funzionalità per alimentare le pipeline NLP. Viene fornito il supporto per lil fine - tuning dei modelli di Transformer tramite l'API di addestramento standard "nlp.update" di SpaCy. La libreria calcola anche un allineamento alla tokenizzazione linguistica di SpaCy, in modo da poter mettere in relazione le caratteristiche del transformer con le parole reali, invece che con wordpieces.
+È dotato di interfacce coerenti e facili da usare per diversi modelli, che possono estrarre funzionalità per alimentare le pipeline NLP. Viene fornito il supporto per il fine - tuning dei modelli di Transformer tramite l'API di addestramento standard "nlp.update" di SpaCy. La libreria calcola anche un allineamento alla tokenizzazione linguistica di SpaCy, in modo da poter mettere in relazione le caratteristiche del transformer con le parole reali, invece che con wordpieces.
 
 https://explosion.ai/blog/spacy-transformers
 https://github.com/explosion/spacy-transformers
+
+
+CONCLUSIONI: a fronte di quello che è stato precedentemente illustrato le scelte operative sono le seguenti:
+
+- tentare di affinare (fine-tuning) i modelli per fill-mask task pre-allenati su documenti legali su un dataset per il question answering
+- in caso di fallimento: utilizzare i pre-trained model "generici" già allenati sul Question Answering task (in italiano, inglese o entrambi con possibilità di scelta da parte dell'utente)
 
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 Riferimenti ed esempi pratici:
