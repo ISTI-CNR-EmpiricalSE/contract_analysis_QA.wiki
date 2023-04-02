@@ -196,11 +196,23 @@ Enormi modelli di Transformers come BERT, GPT-2 e XLNet hanno stabilito un nuovo
 https://explosion.ai/blog/spacy-transformers
 https://github.com/explosion/spacy-transformers
 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Ricerche fallite:
+
+- documenti presi per parti -> come capire che domanda fare?
+                                -> sbaglia domande che sul testo integro non sbagliava -> SCRIVERE NELLA RELAZIONE
+
+
+- trovati modelli per qa-task allenati su dataset su contratti legali (cuad) -> non precisi
+
+
 
 CONCLUSIONI: a fronte di quello che è stato precedentemente illustrato le scelte operative sono le seguenti:
 
 - tentare di affinare (fine-tuning) i modelli per fill-mask task pre-allenati su documenti legali su un dataset per il question answering
-- in caso di fallimento: utilizzare i pre-trained model "generici" già allenati sul Question Answering task (in italiano, inglese o entrambi con possibilità di scelta da parte dell'utente)
+- in caso di fallimento: utilizzare i pre-trained model "generici" già allenati sul Question Answering task (in italiano, inglese o entrambi con possibilità di scelta da parte dell'utente) -> fare una media delle risposte e prendere la più presente e votata
 
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 Riferimenti ed esempi pratici:
